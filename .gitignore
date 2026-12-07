@@ -1,0 +1,16 @@
+# Research data
+data/
+*.dta
+*.parquet
+*.csv
+*.xls
+*.xlsx
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+
+# macOS
+.DS_Store
