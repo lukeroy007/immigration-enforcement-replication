@@ -18,6 +18,80 @@ The primary data source is IPUMS USA, consisting of the 2000 Census and the 2005
 
 The original extract contains 44,507,778 observations. Due to its size, the dataset is processed in chunks of 250,000 observations.
 
+### IPUMS USA Microdata Acquisition
+
+The original microdata extract is not distributed with this repository due to file size and IPUMS data redistribution restrictions. The extract can be reconstructed using the following specifications.
+
+**Source:** https://usa.ipums.org/usa/
+
+### Sample Selection
+
+Select the following 11 samples:
+
+- 2000 Census — 5% sample
+- 2005 ACS — 1-year sample
+- 2006 ACS — 1-year sample
+- 2007 ACS — 1-year sample
+- 2008 ACS — 1-year sample
+- 2009 ACS — 1-year sample
+- 2010 ACS — 1-year sample
+- 2011 ACS — 1-year sample
+- 2012 ACS — 1-year sample
+- 2013 ACS — 1-year sample
+- 2014 ACS — 1-year sample
+
+### Variable Selection
+
+The original extract contains the following 37 variables, including automatically included IPUMS identifiers and detailed variable versions.
+
+| Category | Variables |
+|---|---|
+| Sample identifiers | YEAR, SAMPLE, SERIAL, CBSERIAL, PERNUM |
+| Weights and survey design | HHWT, PERWT, CLUSTER, STRATA |
+| Geography | STATEFIP, PUMA, CPUMA0010 |
+| Household characteristics | GQ, NCHILD, NCHLT5, YNGCH |
+| Demographics | SEX, AGE, MARST, RACE, RACED, HISPAN, HISPAND |
+| Immigration and citizenship | BPL, BPLD, CITIZEN, YRIMMIG |
+| Education | EDUC, EDUCD |
+| Employment | EMPSTAT, EMPSTATD, CLASSWKR, CLASSWKRD, OCC1990 |
+| Labor supply and income | WKSWORK2, UHRSWORK, INCWAGE |
+
+### Extract Settings
+
+- Data structure: Rectangular, person-level.
+- File format: Stata (.dta).
+- Case selection: No additional restrictions.
+- Variable coding: Original IPUMS numeric codes.
+
+Download and decompress the completed extract, rename it `usa_00001.dta`, and place it at:
+
+    data/raw/usa_00001.dta
+
+### Data Validation
+
+The original extract used in this replication contains 44,507,778 observations and 37 variables.
+
+| Year | Observations |
+|---|---:|
+| 2000 | 14,081,466 |
+| 2005 | 2,878,380 |
+| 2006 | 2,969,741 |
+| 2007 | 2,994,662 |
+| 2008 | 3,000,657 |
+| 2009 | 3,030,728 |
+| 2010 | 3,061,692 |
+| 2011 | 3,112,017 |
+| 2012 | 3,113,030 |
+| 2013 | 3,132,795 |
+| 2014 | 3,132,610 |
+| **Total** | **44,507,778** |
+
+These counts provide a reference for validating a reconstructed extract. Future IPUMS data revisions may introduce minor differences.
+
+The extract specifications were reconstructed directly from the metadata and sample composition of the original Stata dataset.
+
+All analytical sample restrictions, variable transformations, and intermediate dataset construction are performed within the replication notebooks.
+
 ### External Data
 
 | File | Description |

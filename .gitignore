@@ -1,10 +1,20 @@
-# Research data
-data/
+# Restricted research data
+data/raw/
+data/processed/
+
+# Research file formats
 *.dta
 *.parquet
 *.csv
 *.xls
 *.xlsx
+
+# Include authorized external replication inputs
+!data/external/
+!data/external/287g_SC_EVerify_5_13_22_cpuma0010.dta
+!data/external/CPUMA0010_summary.xls
+!data/external/final_bartik_acs_cpuma0010_updated.dta
+!data/external/hpi_ACS_cpuma0010.dta
 
 # Include generated results
 !output/tables/*.csv
