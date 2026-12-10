@@ -6,6 +6,10 @@ data/
 *.xls
 *.xlsx
 
+# Include generated results
+!output/tables/*.csv
+!output/tables/extensions/*.csv
+
 # Python
 __pycache__/
 .ipynb_checkpoints/
